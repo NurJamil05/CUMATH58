@@ -3,274 +3,269 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>শিক্ষা মন্ত্রণালয় - গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</title>
+    <title>Math Dept - PDF Archive</title>
     <style>
+        /* Color Palette */
+        :root {
+            --dark-navy: #051124;  /* Background */
+            --navy: #132743;       /* Cards */
+            --white: #ffffff;      /* Main Text & Buttons */
+            --text-muted: #a0b2c6; /* Subtitles */
+        }
+
         body {
-            font-family: 'Arial', sans-serif;
+            background-color: var(--dark-navy);
+            color: var(--white);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             margin: 0;
             padding: 0;
-            background-color: #f1f3f5;
+            position: relative;
+            z-index: 1;
+            overflow-x: hidden;
         }
-        /* Top Bar */
-        .header-top {
-            background-color: #006a4e;
-            color: white;
-            padding: 5px 10%;
+
+        /* Mathematics Themed Background */
+        .math-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            opacity: 0.03;
+            font-size: 150px;
+            font-family: 'Times New Roman', serif;
             display: flex;
-            justify-content: space-between;
-            font-size: 14px;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            align-content: space-around;
+            pointer-events: none;
+            user-select: none;
+            overflow: hidden;
         }
-        /* Main Header */
-        .header-main {
-            background-color: white;
-            padding: 20px 10%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            border-bottom: 4px solid #f42a41;
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 50px 20px;
         }
-        .logo-section {
-            display: flex;
+
+        /* Header Design */
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: inline-flex;
             align-items: center;
             gap: 15px;
         }
-        /* SVG Logo for Demo */
-        .logo-placeholder {
-            width: 70px;
-            height: 70px;
-            background-color: #ffcc00;
-            border-radius: 50%;
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            margin-top: 10px;
+        }
+
+        /* Grid Layout for Courses */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        /* Course Card Design */
+        .card {
+            background-color: var(--navy);
+            border-top: 4px solid var(--white);
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Hover Effect */
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+            border-top-color: var(--text-muted);
+        }
+
+        /* Subtle Math Symbol inside Card */
+        .card::after {
+            content: '∑';
+            position: absolute;
+            right: -10px;
+            bottom: -25px;
+            font-size: 120px;
+            color: rgba(255, 255, 255, 0.03);
+            font-family: 'Times New Roman', serif;
+            pointer-events: none;
+        }
+        
+        .card:nth-child(2n)::after { content: '∫'; }
+        .card:nth-child(3n)::after { content: 'π'; }
+
+        .course-code {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+            font-weight: bold;
+        }
+
+        .course-title {
+            font-size: 1.4rem;
+            margin: 0 0 25px 0;
+            line-height: 1.4;
+        }
+
+        /* Buttons Section */
+        .pdf-links {
             display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .pdf-links a {
+            display: inline-flex;
             align-items: center;
             justify-content: center;
-            color: #d80000;
-            font-weight: bold;
-            font-size: 12px;
-            text-align: center;
-            border: 2px solid #006a4e;
-        }
-        .logo-text h1 {
-            margin: 0;
-            font-size: 26px;
-            color: #006a4e;
-        }
-        .logo-text p {
-            margin: 0;
-            font-size: 16px;
-            color: #333;
-            font-weight: bold;
-        }
-        /* Navigation Bar */
-        .navbar {
-            background-color: #006a4e;
-            padding: 0 10%;
-        }
-        .navbar ul {
-            list-style: none;
-            margin: 0;
-            padding: 0;
-            display: flex;
-        }
-        .navbar ul li {
-            padding: 12px 20px;
-            border-right: 1px solid #004d38;
-        }
-        .navbar ul li a {
-            color: white;
+            background-color: var(--white);
+            color: var(--dark-navy);
             text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            font-size: 0.95rem;
             font-weight: bold;
-            font-size: 15px;
+            transition: background-color 0.2s, transform 0.1s;
         }
-        .navbar ul li:hover {
-            background-color: #f42a41;
-            cursor: pointer;
+
+        .pdf-links a:hover {
+            background-color: #e0e0e0;
+            transform: scale(1.05);
         }
-        /* Main Content Layout */
-        .container {
-            display: flex;
-            padding: 20px 10%;
-            gap: 20px;
+
+        /* Button Icons (Simulated with Text) */
+        .pdf-links a::before {
+            margin-right: 6px;
+            font-size: 1.1rem;
         }
-        .main-content {
-            flex: 3;
-            background: white;
-            padding: 20px;
-            box-shadow: 0 0 5px rgba(0,0,0,0.1);
-        }
-        .sidebar {
-            flex: 1;
-            background: white;
-            padding: 20px;
-            box-shadow: 0 0 5px rgba(0,0,0,0.1);
-        }
-        /* Sections */
-        h2.section-title {
-            color: #006a4e;
-            border-bottom: 2px solid #f42a41;
-            padding-bottom: 5px;
-            margin-top: 0;
-        }
-        .notice-list {
-            list-style: none;
-            padding: 0;
-        }
-        .notice-list li {
-            padding: 12px;
-            border-bottom: 1px dashed #ccc;
-            background: #f9f9f9;
-            margin-bottom: 5px;
-        }
-        .notice-list li a {
-            text-decoration: none;
-            color: #0044cc;
-            font-weight: bold;
-        }
-        .notice-list li span {
-            display: block;
-            font-size: 12px;
-            color: #666;
-            margin-top: 5px;
-        }
-        /* Sidebar Profiles */
-        .profile-card {
-            text-align: center;
-            margin-bottom: 20px;
-            padding-bottom: 15px;
-            border-bottom: 1px solid #eee;
-        }
-        .profile-card img {
-            width: 100px;
-            height: 100px;
-            border-radius: 5%;
-            background-color: #ddd;
-            border: 2px solid #006a4e;
-        }
-        .profile-card h4 {
-            margin: 10px 0 5px 0;
-            color: #006a4e;
-        }
-        .profile-card p {
-            margin: 0;
-            font-size: 13px;
-            color: #555;
-        }
-        /* Important Links */
-        .important-links a {
-            display: block;
-            padding: 8px 10px;
-            background-color: #e9ecef;
-            color: #333;
-            text-decoration: none;
-            margin-bottom: 5px;
-            border-left: 3px solid #006a4e;
-        }
-        .important-links a:hover {
-            background-color: #d1ecf1;
-        }
-        /* Footer */
-        .footer {
-            background-color: #333;
-            color: white;
-            text-align: center;
-            padding: 20px;
-            margin-top: 20px;
-            font-size: 14px;
-        }
+        .btn-book::before { content: '📘'; }
+        .btn-notes::before { content: '📝'; }
+        .btn-ct::before { content: '⏰'; }
+
     </style>
 </head>
 <body>
 
-    <!-- Top Bar -->
-    <div class="header-top">
-        <div>বাংলাদেশ জাতীয় তথ্য বাতায়ন</div>
-        <div>English | বাংলা</div>
+    <!-- Mathematical Background Pattern -->
+    <div class="math-bg">
+        <span>∫</span> <span>∑</span> <span>π</span> <span>∞</span> <span>Δ</span>
+        <span>√</span> <span>θ</span> <span>μ</span> <span>λ</span> <span>Ω</span>
+        <span>∂</span> <span>β</span> <span>α</span> <span>≈</span> <span>≠</span>
     </div>
 
-    <!-- Main Header -->
-    <div class="header-main">
-        <div class="logo-section">
-            <div class="logo-placeholder">সরকারী<br>লোগো</div>
-            <div class="logo-text">
-                <h1>শিক্ষা মন্ত্রণালয়</h1>
-                <p>গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</p>
-            </div>
-        </div>
-    </div>
-
-    <!-- Navigation Menu -->
-    <div class="navbar">
-        <ul>
-            <li><a href="#">হোম</a></li>
-            <li><a href="#">আমাদের সম্পর্কে</a></li>
-            <li><a href="#">অধীনস্থ দপ্তর</a></li>
-            <li><a href="#">নোটিশ বোর্ড</a></li>
-            <li><a href="#">আইন ও বিধি</a></li>
-            <li><a href="#">যোগাযোগ</a></li>
-        </ul>
-    </div>
-
-    <!-- Main Content -->
     <div class="container">
-        <!-- Left Side (Main) -->
-        <div class="main-content">
-            <h2 class="section-title">শিক্ষা মন্ত্রণালয়ে স্বাগতম</h2>
-            <p>শিক্ষা মন্ত্রণালয় গণপ্রজাতন্ত্রী বাংলাদেশ সরকারের একটি অন্যতম গুরুত্বপূর্ণ মন্ত্রণালয়। দেশের মানবসম্পদ উন্নয়ন, শিক্ষানীতি প্রণয়ন, এবং শিক্ষাব্যবস্থার সার্বিক মানোন্নয়নের লক্ষ্যে এই মন্ত্রণালয় কাজ করে যাচ্ছে।</p>
+        <header>
+            <h1><span style="font-size: 3rem;">∞</span> Math Dept Archive</h1>
+            <p>University of Chittagong | Session: 2025-2026</p>
+            <p style="font-size: 0.9rem; margin-top: 5px;">Study Materials, Books, Notes & CT Dates</p>
+        </header>
+
+        <div class="grid-container">
             
-            <h2 class="section-title" style="margin-top: 30px;">নোটিশ বোর্ড</h2>
-            <ul class="notice-list">
-                <li>
-                    <a href="#">২০২৬ সালের এইচএসসি ও সমমানের পরীক্ষার রুটিন প্রকাশ প্রসঙ্গে।</a>
-                    <span>প্রকাশের তারিখ: ০৩ আগস্ট, ২০২৬</span>
-                </li>
-                <li>
-                    <a href="#">বেসরকারি শিক্ষাপ্রতিষ্ঠানে শিক্ষক নিয়োগের গণবিজ্ঞপ্তি।</a>
-                    <span>প্রকাশের তারিখ: ০১ আগস্ট, ২০২৬</span>
-                </li>
-                <li>
-                    <a href="#">বিদেশী বৃত্তির জন্য আবেদনপত্র জমাদানের সময়সীমা বৃদ্ধি।</a>
-                    <span>প্রকাশের তারিখ: ২৮ জুলাই, ২০২৬</span>
-                </li>
-                <li>
-                    <a href="#">মাধ্যমিক স্তরের নতুন শিক্ষাক্রম বাস্তবায়ন বিষয়ক জরুরি নির্দেশিকা।</a>
-                    <span>প্রকাশের তারিখ: ২৫ জুলাই, ২০২৬</span>
-                </li>
-            </ul>
-            <a href="#" style="color: #f42a41; font-weight: bold; float: right; margin-top: 10px;">সকল নোটিশ দেখুন ➔</a>
+            <!-- Course 1 -->
+            <div class="card">
+                <span class="course-code">MAT 0541 1111</span>
+                <h3 class="course-title">Basic Algebra (BA)</h3>
+                <div class="pdf-links">
+                    <a href="#" class="btn-book">বই</a>
+                    <a href="#" class="btn-notes">নোটস</a>
+                    <a href="#" class="btn-ct">Ct dates</a>
+                </div>
+            </div>
+
+            <!-- Course 2 -->
+            <div class="card">
+                <span class="course-code">MAT 0541 1112</span>
+                <h3 class="course-title">Plane and Spherical Trigonometry (PST)</h3>
+                <div class="pdf-links">
+                    <a href="#" class="btn-book">বই</a>
+                    <a href="#" class="btn-notes">নোটস</a>
+                    <a href="#" class="btn-ct">Ct dates</a>
+                </div>
+            </div>
+
+            <!-- Course 3 -->
+            <div class="card">
+                <span class="course-code">MAT 0541 1113</span>
+                <h3 class="course-title">Geometry in Two Dimensions (G2D)</h3>
+                <div class="pdf-links">
+                    <a href="#" class="btn-book">বই</a>
+                    <a href="#" class="btn-notes">নোটস</a>
+                    <a href="#" class="btn-ct">Ct dates</a>
+                </div>
+            </div>
+
+            <!-- Course 4 -->
+            <div class="card">
+                <span class="course-code">MAT 0541 1114</span>
+                <h3 class="course-title">Differential Calculus (DC)</h3>
+                <div class="pdf-links">
+                    <a href="#" class="btn-book">বই</a>
+                    <a href="#" class="btn-notes">নোটস</a>
+                    <a href="#" class="btn-ct">Ct dates</a>
+                </div>
+            </div>
+
+            <!-- Course 5 -->
+            <div class="card">
+                <span class="course-code">PHY 0533 1101M</span>
+                <h3 class="course-title">Properties of Matter and Waves (PHY)</h3>
+                <div class="pdf-links">
+                    <a href="#" class="btn-book">বই</a>
+                    <a href="#" class="btn-notes">নোটস</a>
+                    <a href="#" class="btn-ct">Ct dates</a>
+                </div>
+            </div>
+
+            <!-- Course 6 -->
+            <div class="card">
+                <span class="course-code">STA 0542 1102M</span>
+                <h3 class="course-title">Principles of Statistics and Probability (STA)</h3>
+                <div class="pdf-links">
+                    <a href="#" class="btn-book">বই</a>
+                    <a href="#" class="btn-notes">নোটস</a>
+                    <a href="#" class="btn-ct">Ct dates</a>
+                </div>
+            </div>
+
+            <!-- Course 7 -->
+            <div class="card">
+                <span class="course-code">ENG 0231 1103M</span>
+                <h3 class="course-title">Communicative English (ENG)</h3>
+                <div class="pdf-links">
+                    <a href="#" class="btn-book">বই</a>
+                    <a href="#" class="btn-notes">নোটস</a>
+                    <a href="#" class="btn-ct">Ct dates</a>
+                </div>
+            </div>
+
         </div>
-
-        <!-- Right Side (Sidebar) -->
-        <div class="sidebar">
-            <h2 class="section-title">মাননীয় উপদেষ্টা</h2>
-            <div class="profile-card">
-                <img src="https://via.placeholder.com/100" alt="উপদেষ্টার ছবি">
-                <h4>জনাব [উপদেষ্টার নাম]</h4>
-                <p>মাননীয় উপদেষ্টা</p>
-                <p>শিক্ষা মন্ত্রণালয়</p>
-            </div>
-
-            <h2 class="section-title">সচিব</h2>
-            <div class="profile-card">
-                <img src="https://via.placeholder.com/100" alt="সচিবের ছবি">
-                <h4>জনাব [সচিবের নাম]</h4>
-                <p>সচিব</p>
-                <p>মাধ্যমিক ও উচ্চ শিক্ষা বিভাগ</p>
-            </div>
-
-            <h2 class="section-title">গুরুত্বপূর্ণ লিংক</h2>
-            <div class="important-links">
-                <a href="#">মাধ্যমিক ও উচ্চ শিক্ষা অধিদপ্তর</a>
-                <a href="#">কারিগরি শিক্ষা অধিদপ্তর</a>
-                <a href="#">মাদ্রাসা শিক্ষা অধিদপ্তর</a>
-                <a href="#">প্রধানমন্ত্রীর কার্যালয়</a>
-                <a href="#">ই-নথি লগইন</a>
-            </div>
-        </div>
-    </div>
-
-    <!-- Footer -->
-    <div class="footer">
-        <p>কপিরাইট © ২০২৬, শিক্ষা মন্ত্রণালয়, গণপ্রজাতন্ত্রী বাংলাদেশ সরকার।</p>
-        <p style="font-size: 12px; color: #aaa;">পরিকল্পনা ও বাস্তবায়নে: এটুআই (a2i) | কারিগরি সহায়তায়: বাংলাদেশ কম্পিউটার কাউন্সিল</p>
     </div>
 
 </body>
