@@ -129,8 +129,20 @@
 
         .course-title {
             font-size: 1.4rem;
-            margin: 0 0 25px 0;
+            margin: 0 0 15px 0;
             line-height: 1.4;
+        }
+
+        /* Book Info Box */
+        .book-info {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            background: rgba(255,255,255,0.05);
+            padding: 10px;
+            border-radius: 5px;
+            border-left: 3px solid var(--text-muted);
+            line-height: 1.5;
         }
 
         /* Buttons Section */
@@ -191,7 +203,7 @@
             <!-- Course 1 -->
             <div class="card">
                 <span class="course-code">MAT 0541 1111</span>
-                <h3 class="course-title">Basic Algebra (BA)</h3>
+                <h3 class="course-title" style="margin-bottom: 25px;">Basic Algebra (BA)</h3>
                 <div class="pdf-links">
                     <a href="#" class="btn-book">বই</a>
                     <a href="#" class="btn-notes">নোটস</a>
@@ -202,7 +214,7 @@
             <!-- Course 2 -->
             <div class="card">
                 <span class="course-code">MAT 0541 1112</span>
-                <h3 class="course-title">Plane and Spherical Trigonometry (PST)</h3>
+                <h3 class="course-title" style="margin-bottom: 25px;">Plane and Spherical Trigonometry (PST)</h3>
                 <div class="pdf-links">
                     <a href="#" class="btn-book">বই</a>
                     <a href="#" class="btn-notes">নোটস</a>
@@ -213,7 +225,7 @@
             <!-- Course 3 -->
             <div class="card">
                 <span class="course-code">MAT 0541 1113</span>
-                <h3 class="course-title">Geometry in Two Dimensions (G2D)</h3>
+                <h3 class="course-title" style="margin-bottom: 25px;">Geometry in Two Dimensions (G2D)</h3>
                 <div class="pdf-links">
                     <a href="#" class="btn-book">বই</a>
                     <a href="#" class="btn-notes">নোটস</a>
@@ -221,12 +233,17 @@
                 </div>
             </div>
 
-            <!-- Course 4 -->
+            <!-- Course 4: Differential Calculus -->
             <div class="card">
                 <span class="course-code">MAT 0541 1114</span>
                 <h3 class="course-title">Differential Calculus (DC)</h3>
+                <div class="book-info">
+                    <strong>Reference Book:</strong><br>
+                    CALCULUS (10th Edition)<br>
+                    By Howard Anton, Irl Bivens, Stephen Davis
+                </div>
                 <div class="pdf-links">
-                    <a href="#" class="btn-book">বই</a>
+                    <a href="calculus-10th-edition-anton.pdf" class="btn-book" target="_blank">বই</a>
                     <a href="#" class="btn-notes">নোটস</a>
                     <a href="#" class="btn-ct">Ct dates</a>
                 </div>
@@ -235,7 +252,7 @@
             <!-- Course 5 -->
             <div class="card">
                 <span class="course-code">PHY 0533 1101M</span>
-                <h3 class="course-title">Properties of Matter and Waves (PHY)</h3>
+                <h3 class="course-title" style="margin-bottom: 25px;">Properties of Matter and Waves (PHY)</h3>
                 <div class="pdf-links">
                     <a href="#" class="btn-book">বই</a>
                     <a href="#" class="btn-notes">নোটস</a>
@@ -246,7 +263,7 @@
             <!-- Course 6 -->
             <div class="card">
                 <span class="course-code">STA 0542 1102M</span>
-                <h3 class="course-title">Principles of Statistics and Probability (STA)</h3>
+                <h3 class="course-title" style="margin-bottom: 25px;">Principles of Statistics and Probability (STA)</h3>
                 <div class="pdf-links">
                     <a href="#" class="btn-book">বই</a>
                     <a href="#" class="btn-notes">নোটস</a>
@@ -257,7 +274,40 @@
             <!-- Course 7 -->
             <div class="card">
                 <span class="course-code">ENG 0231 1103M</span>
-                <h3 class="course-title">Communicative English (ENG)</h3>
+                <h3 class="course-title" style="margin-bottom: 25px;">Communicative English (ENG)</h3>
+                <div class="pdf-links">
+                    <a href="#" class="btn-book">বই</a>
+                    <a href="#" class="btn-notes">নোটস</a>
+                    <a href="#" class="btn-ct">Ct dates</a>
+                </div>
+            </div>
+
+            <!-- Course 8 -->
+            <div class="card">
+                <span class="course-code">CSE 0612 1104M</span>
+                <h3 class="course-title" style="margin-bottom: 25px;">Computer Lab (CLab)</h3>
+                <div class="pdf-links">
+                    <a href="#" class="btn-book">বই</a>
+                    <a href="#" class="btn-notes">নোটস</a>
+                    <a href="#" class="btn-ct">Ct dates</a>
+                </div>
+            </div>
+
+            <!-- Course 9 -->
+            <div class="card">
+                <span class="course-code">MAT 0541 1115</span>
+                <h3 class="course-title" style="margin-bottom: 25px;">Mathematics Lab I (MLab)</h3>
+                <div class="pdf-links">
+                    <a href="#" class="btn-book">বই</a>
+                    <a href="#" class="btn-notes">নোটস</a>
+                    <a href="#" class="btn-ct">Ct dates</a>
+                </div>
+            </div>
+
+            <!-- Course 10 -->
+            <div class="card">
+                <span class="course-code">MAT 0541 1119</span>
+                <h3 class="course-title" style="margin-bottom: 25px;">Viva-Voce I</h3>
                 <div class="pdf-links">
                     <a href="#" class="btn-book">বই</a>
                     <a href="#" class="btn-notes">নোটস</a>
