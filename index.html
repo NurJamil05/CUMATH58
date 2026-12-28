@@ -5,50 +5,97 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jamil TV | D3 Trophy 2026-27</title>
 <style>
-  *{box-sizing:border-box}
-  body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:#0f172a;color:#f1f5f9;font-family:system-ui,sans-serif}
-  header{padding:16px 24px;background:#1e293b;border-bottom:1px solid #334155;font-size:1.4rem;font-weight:700}
-  main{width:100%;max-width:1000px;margin:auto;padding:24px 16px}
-  .card{background:#1e293b;border:1px solid #334155;border-radius:12px;overflow:hidden}
-  video{display:block;width:100%;aspect-ratio:16/9;background:#000}
-  .info{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px}
-  h1{margin:0;font-size:1.15rem}
-  .live{color:#f87171;font-weight:700;white-space:nowrap}
-  #msg{padding:0 16px;color:#fca5a5}
-  footer{text-align:center;padding:16px;color:#94a3b8;font-size:.85rem}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#071a33;color:#fff;font-family:system-ui,sans-serif}
+header{display:flex;align-items:center;justify-content:center;gap:10px;padding:18px;background:#12458c;border-bottom:4px solid #f2b632;font-size:1.5rem;font-weight:800}
+main{max-width:980px;margin:auto}
+#box{position:relative;background:#000}
+video{display:block;width:100%;aspect-ratio:16/9}
+#box:fullscreen video{height:100%}
+.bar{position:absolute;left:0;right:0;bottom:0;padding:8px;background:linear-gradient(transparent,#000c)}
+.row{display:flex;align-items:center;gap:6px}
+button{border:0;background:#0b1e3acc;color:#fff;border-radius:99px;min-width:40px;height:40px;cursor:pointer;display:grid;place-items:center;font-weight:700}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#seek{width:100%;accent-color:#5fd0f5}
+#time{font-size:.8rem;white-space:nowrap}
+.gap{flex:1}
+#menu{position:absolute;right:8px;bottom:92px;background:#0b1e3af2;padding:12px;border-radius:12px}
+#menu label{display:flex;justify-content:space-between;gap:16px;margin:6px 0}
+.info{padding:22px 18px}
+.tag{color:#7fd6f5;font-weight:700}
+h1{margin:8px 0;font-size:1.8rem}
+#msg{color:#ffb4b4}
 </style>
 </head>
 <body>
-<header>Jamil TV</header>
+<header>
+ <svg viewBox="0 0 24 24" style="width:30px;height:30px;color:#f2b632"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4c0 3 2 4 4 4M16 6h4c0 3-2 4-4 4M12 13v4M8 20h8M10 17h4"/></svg>
+ Jamil TV
+</header>
 <main>
-  <div class="card">
-    <video id="player" controls playsinline autoplay muted></video>
-    <div class="info">
-      <h1>D3 Trophy 2026-27</h1>
-      <span class="live">● LIVE</span>
-    </div>
-    <p id="msg" role="status"></p>
+ <div id="box">
+  <video id="v" playsinline autoplay muted></video>
+  <div id="menu" hidden>
+   <label>Quality <select id="quality"><option value="-1">Auto</option></select></label>
+   <label>Speed <select id="speed"><option value="0.5">0.5x</option><option value="1" selected>1x</option><option value="1.5">1.5x</option><option value="2">2x</option></select></label>
   </div>
+  <div class="bar">
+   <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek">
+   <div class="row">
+    <button id="play" aria-label="Play or pause">▶</button>
+    <button id="back" aria-label="Back 10 seconds">−10</button>
+    <button id="fwd" aria-label="Forward 10 seconds">+10</button>
+    <span id="time">00:00</span><span class="gap"></span>
+    <button id="mute" aria-label="Sound">🔇</button>
+    <button id="set" aria-label="Settings">⚙</button>
+    <button id="pip" aria-label="Picture in picture"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM12 12h7v5h-7z"/></svg></button>
+    <button id="full" aria-label="Fullscreen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+   </div>
+  </div>
+ </div>
+ <div class="info">
+  <div class="tag">Cricket</div>
+  <h1>D3 Trophy 2026-27</h1>
+  <p id="msg" role="status"></p>
+ </div>
 </main>
-<footer>© 2026 Jamil TV</footer>
-
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
 <script>
-  // Put your authorized M3U8 link here
-  const STREAM_URL = "https://s1.sm-monirul.top/@sm_iptv_bd/h2So4.php?id=iscreen&sm=.m3u8";
-  const video = document.getElementById("player");
-  const fail = () => document.getElementById("msg").textContent =
-    "Stream unavailable. Please refresh and try again.";
+// Test stream. Replace with your authorized link.
+const STREAM_URL = "https://s1.sm-monirul.top/@sm_iptv_bd/h2So4.php?id=iscreen&sm=.m3u8";
+const $ = id => document.getElementById(id), v = $("v");
+const fail = () => $("msg").textContent = "Stream unavailable. Please refresh.";
+let hls;
+if (window.Hls && Hls.isSupported()) {
+  hls = new Hls();
+  hls.loadSource(STREAM_URL);
+  hls.attachMedia(v);
+  hls.on(Hls.Events.MANIFEST_PARSED, () =>
+    hls.levels.forEach((l, i) => $("quality").add(new Option(l.height + "p", i))));
+  hls.on(Hls.Events.ERROR, (e, d) => { if (d.fatal) fail(); });
+} else { v.addEventListener("error", fail); v.src = STREAM_URL; }
 
-  if (window.Hls && Hls.isSupported()) {
-    const hls = new Hls();
-    hls.loadSource(STREAM_URL);
-    hls.attachMedia(video);
-    hls.on(Hls.Events.ERROR, (e, data) => { if (data.fatal) fail(); });
-  } else {
-    video.addEventListener("error", fail);
-    video.src = STREAM_URL;
-  }
+const fmt = s => [s / 60, s % 60].map(n => String(Math.floor(n)).padStart(2, "0")).join(":");
+$("play").onclick = v.onclick = () => v.paused ? v.play() : v.pause();
+v.onplay = () => $("play").textContent = "❚❚";
+v.onpause = () => $("play").textContent = "▶";
+$("back").onclick = () => v.currentTime -= 10;
+$("fwd").onclick = () => v.currentTime += 10;
+$("mute").onclick = () => v.muted = !v.muted;
+v.onvolumechange = () => $("mute").textContent = v.muted ? "🔇" : "🔊";
+$("set").onclick = () => $("menu").hidden = !$("menu").hidden;
+$("quality").onchange = e => { if (hls) hls.currentLevel = +e.target.value; };
+$("speed").onchange = e => v.playbackRate = +e.target.value;
+$("pip").onclick = () => v.requestPictureInPicture && v.requestPictureInPicture().catch(() => {});
+$("full").onclick = () => document.fullscreenElement ? document.exitFullscreen()
+  : $("box").requestFullscreen ? $("box").requestFullscreen() : v.webkitEnterFullscreen();
+v.ontimeupdate = () => {
+  const d = v.duration, ok = isFinite(d) && d > 0;
+  $("time").textContent = ok ? fmt(v.currentTime) + " / " + fmt(d) : "● LIVE";
+  $("seek").disabled = !ok;
+  if (ok) $("seek").value = v.currentTime / d * 1000;
+};
+$("seek").oninput = e => v.currentTime = e.target.value / 1000 * v.duration;
 </script>
 </body>
 </html>
