@@ -1,35 +1,52 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jamil TV | D3 Trophy 2026-27</title>
 <style>
-  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0d2b22;color:#fff;font-family:sans-serif}
-  main{width:100%;max-width:960px;padding:16px;box-sizing:border-box}
-  h1{margin:0}
-  p{color:#f4c542}
-  video{width:100%;aspect-ratio:16/9;background:#000}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:#0f172a;color:#f1f5f9;font-family:system-ui,sans-serif}
+  header{padding:16px 24px;background:#1e293b;border-bottom:1px solid #334155;font-size:1.4rem;font-weight:700}
+  main{width:100%;max-width:1000px;margin:auto;padding:24px 16px}
+  .card{background:#1e293b;border:1px solid #334155;border-radius:12px;overflow:hidden}
+  video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+  .info{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px}
+  h1{margin:0;font-size:1.15rem}
+  .live{color:#f87171;font-weight:700;white-space:nowrap}
+  #msg{padding:0 16px;color:#fca5a5}
+  footer{text-align:center;padding:16px;color:#94a3b8;font-size:.85rem}
 </style>
 </head>
 <body>
+<header>Jamil TV</header>
 <main>
-  <h1>Jamil TV </h1>
-  <p>D3 Trophy 2026-27</p>
-  <video id="player" controls playsinline autoplay muted></video>
+  <div class="card">
+    <video id="player" controls playsinline autoplay muted></video>
+    <div class="info">
+      <h1>D3 Trophy 2026-27</h1>
+      <span class="live">● LIVE</span>
+    </div>
+    <p id="msg" role="status"></p>
+  </div>
 </main>
+<footer>© 2026 Jamil TV</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
 <script>
-  // এখানে আপনার অনুমোদিত M3U8 লিঙ্ক বসান
+  // Put your authorized M3U8 link here
   const STREAM_URL = "https://z4rq8tnx2kvm7pyw.rockstreamer.com/v1/019f325acf6615fc60e92c29383152/01a0479164ab1ea557842156e6858b/main.m3u8|Referer=https://iscreen.com.bd";
   const video = document.getElementById("player");
+  const fail = () => document.getElementById("msg").textContent =
+    "Stream unavailable. Please refresh and try again.";
 
   if (window.Hls && Hls.isSupported()) {
     const hls = new Hls();
     hls.loadSource(STREAM_URL);
     hls.attachMedia(video);
+    hls.on(Hls.Events.ERROR, (e, data) => { if (data.fatal) fail(); });
   } else {
+    video.addEventListener("error", fail);
     video.src = STREAM_URL;
   }
 </script>
